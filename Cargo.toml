@@ -1,0 +1,26 @@
+[package]
+name = "desk-widgets"
+version = "0.1.0"
+edition = "2021"
+description = "macOS-style desktop widgets for Windows: now playing (YouTube Music, etc.) and weather"
+
+[dependencies]
+eframe = "0.29"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Media",
+    "Media_Control",
+    "Storage",
+    "Storage_Streams",
+    "Win32_System_WinRT",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
